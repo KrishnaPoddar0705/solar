@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-void: #0a0a0c;
+  --color-graphite: #101014;
+  --color-surface: #16161c;
+  --color-surface-hi: #1e1e26;
+  --color-line: rgba(232, 234, 240, 0.12);
+  --color-line-strong: rgba(232, 234, 240, 0.28);
+  --color-ink: #e8eaf0;
+  --color-ink-dim: rgba(232, 234, 240, 0.58);
+  --color-ink-faint: rgba(232, 234, 240, 0.32);
+  --color-amber: #ffb000;
+  --color-amber-dim: rgba(255, 176, 0, 0.4);
+  --color-amber-faint: rgba(255, 176, 0, 0.12);
+  --color-cyan: #35d0d6;
+  --color-ok: #6fe3a5;
+  /* paper (blueprint section) */
+  --color-paper: #dcd8d0;
+  --color-paper-line: #3a362f;
+  --color-paper-ink: #2a2721;
+  --color-ochre: #b07514;
+
+  --font-display: 'Archivo Variable', 'Archivo', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: #0a0a0c;
+}
+
+/* ---------- chrome primitives ---------- */
+.micro {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-dim);
+}
+
+.micro-xs {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 122;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  pointer-events: none;
+  background: radial-gradient(ellipse 92% 82% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.eng-grid {
+  background-image:
+    repeating-linear-gradient(to right, rgba(232, 234, 240, 0.04) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(to bottom, rgba(232, 234, 240, 0.04) 0 1px, transparent 1px 88px);
+}
+
+/* framed panel with corner ticks */
+.framed {
+  --tick: var(--color-amber-dim);
+  border: 1px solid var(--color-line);
+  background-image:
+    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick)),
+    linear-gradient(var(--tick), var(--tick)), linear-gradient(var(--tick), var(--tick));
+  background-repeat: no-repeat;
+  background-size:
+    10px 1px, 1px 10px, 10px 1px, 1px 10px,
+    10px 1px, 1px 10px, 10px 1px, 1px 10px;
+  background-position:
+    top left, top left, top right, top right,
+    bottom left, bottom left, bottom right, bottom right;
+}
+
+.accent-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-amber);
+  box-shadow: 0 0 8px rgba(255, 176, 0, 0.65);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.blink {
+  animation: blink 1.4s steps(2, end) infinite;
+}
+
+/* paper section overrides */
+.paper {
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
+}
+
+.paper .micro,
+.paper .micro-xs {
+  color: rgba(42, 39, 33, 0.62);
+}
+
+.paper .framed {
+  --tick: rgba(176, 117, 20, 0.55);
+  border-color: rgba(58, 54, 47, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

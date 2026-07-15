@@ -1,0 +1,187 @@
+{
+    "id": "solar-panel-deconstruction",
+    "title": "Inside a Solar Panel",
+    "description": "A scroll-controlled visual deconstruction of a photovoltaic solar panel, revealing its optical, electrical and structural layers.",
+    "frameCount": 61,
+    "startFrame": 1,
+    "endFrame": 61,
+    "frameRate": 12,
+    "framePattern": "/solar-sequence/frame_%04d.webp",
+    "posterFrame": "/solar-sequence/frame_0001.webp",
+    "videoFallback": "/solar-sequence/solar-deconstruction.mp4",
+    "renderMode": "contain",
+    "aspectRatio": "9:16",
+    "chapters": [
+        {
+            "id": "assembled-panel",
+            "startFrame": 1,
+            "endFrame": 8,
+            "representativeFrame": 4,
+            "title": "One panel, many systems",
+            "component": "Assembled solar module",
+            "body": "A solar panel may look like a single sheet, but it is a laminated electrical machine made from multiple precisely engineered layers.",
+            "engineeringFact": "A typical crystalline-silicon module contains photovoltaic cells, encapsulants, glass, a protective rear layer, an aluminium frame and electrical connections.",
+            "whyItMatters": "Each layer performs a different job: transmitting sunlight, generating electricity, insulating conductors or protecting the module from decades of outdoor exposure.",
+            "progress": 0
+        },
+        {
+            "id": "tempered-glass",
+            "startFrame": 9,
+            "endFrame": 17,
+            "representativeFrame": 13,
+            "title": "Sunlight enters through glass",
+            "component": "Tempered front glass",
+            "body": "The transparent front sheet allows sunlight to reach the cells while shielding them from impact, dust, rain and hail.",
+            "engineeringFact": "Solar modules commonly use low-iron tempered glass because it transmits more light than ordinary window glass.",
+            "whyItMatters": "Any sunlight reflected or absorbed by the glass cannot be converted into electricity, so optical transmission directly affects power output.",
+            "progress": 0.15
+        },
+        {
+            "id": "front-encapsulant",
+            "startFrame": 18,
+            "endFrame": 25,
+            "representativeFrame": 21,
+            "title": "The cells are sealed in place",
+            "component": "Front encapsulation layer",
+            "body": "A transparent polymer layer bonds the glass to the photovoltaic cells and cushions the brittle silicon beneath it.",
+            "engineeringFact": "Encapsulants are heated during lamination so the separate layers become a sealed composite structure.",
+            "whyItMatters": "The encapsulant reduces mechanical stress and limits the entry of moisture that could corrode electrical contacts.",
+            "progress": 0.3
+        },
+        {
+            "id": "photovoltaic-cells",
+            "startFrame": 26,
+            "endFrame": 38,
+            "representativeFrame": 32,
+            "title": "Silicon turns light into current",
+            "component": "Photovoltaic cell matrix",
+            "body": "The dark semiconductor cells absorb photons and generate direct electrical current through the photovoltaic effect.",
+            "engineeringFact": "Individual cells produce only a small voltage, so many cells are electrically connected in series to create a useful module output.",
+            "whyItMatters": "The cells are the active energy-conversion layer. Their material quality, electrical resistance and operating temperature strongly influence efficiency.",
+            "progress": 0.45
+        },
+        {
+            "id": "cell-interconnects",
+            "startFrame": 39,
+            "endFrame": 44,
+            "representativeFrame": 41,
+            "title": "Tiny conductors combine the power",
+            "component": "Busbars and interconnect ribbons",
+            "body": "Metallic conductors collect current from each cell and carry it through the series-connected cell string.",
+            "engineeringFact": "The conductor network must balance low electrical resistance against shading caused by metal covering the cell surface.",
+            "whyItMatters": "Cracked solder joints or damaged interconnects can interrupt current flow and reduce the output of an entire cell string.",
+            "progress": 0.63
+        },
+        {
+            "id": "rear-encapsulation",
+            "startFrame": 45,
+            "endFrame": 49,
+            "representativeFrame": 47,
+            "title": "A second seal completes the laminate",
+            "component": "Rear encapsulation layer",
+            "body": "A second polymer sheet secures the rear of the cell matrix and electrically isolates it from the protective backing.",
+            "engineeringFact": "The front and rear encapsulants surround the cells during lamination, forming a continuous protective envelope.",
+            "whyItMatters": "Consistent encapsulation helps prevent delamination, corrosion and electrical leakage over the panel's operating life.",
+            "progress": 0.73
+        },
+        {
+            "id": "backsheet-and-frame",
+            "startFrame": 50,
+            "endFrame": 54,
+            "representativeFrame": 52,
+            "title": "The structure survives the outdoors",
+            "component": "Backsheet and aluminium frame",
+            "body": "The rear protective layer provides electrical insulation, while the aluminium frame adds rigidity and mounting strength.",
+            "engineeringFact": "The frame must resist wind, handling forces and repeated thermal expansion without placing excessive stress on the glass.",
+            "whyItMatters": "Mechanical deformation can crack cells, weaken seals or damage electrical connections even when the outer glass remains intact.",
+            "progress": 0.82
+        },
+        {
+            "id": "junction-box",
+            "startFrame": 55,
+            "endFrame": 58,
+            "representativeFrame": 56,
+            "title": "Electricity leaves through the junction box",
+            "component": "Junction box and bypass diodes",
+            "body": "The rear junction box collects current from the cell strings and routes it to the external output cables.",
+            "engineeringFact": "Bypass diodes provide alternate current paths when a section of the panel is shaded or underperforming.",
+            "whyItMatters": "Without bypass paths, shaded cells can restrict the current of the string and may heat up as electrical energy is dissipated.",
+            "progress": 0.9
+        },
+        {
+            "id": "connectors",
+            "startFrame": 59,
+            "endFrame": 61,
+            "representativeFrame": 60,
+            "title": "From sunlight to usable power",
+            "component": "DC cables and connectors",
+            "body": "Weather-resistant cables carry the panel's direct-current output toward other modules, a charge controller or an inverter.",
+            "engineeringFact": "Solar connectors are designed to maintain a secure, low-resistance electrical connection in outdoor conditions.",
+            "whyItMatters": "The panel produces DC electricity, but most buildings and electrical grids require an inverter to convert it into alternating current.",
+            "progress": 1
+        }
+    ],
+    "componentExplorer": [
+        {
+            "id": "glass",
+            "label": "Tempered Glass",
+            "frame": 13,
+            "chapterId": "tempered-glass"
+        },
+        {
+            "id": "front-encapsulant",
+            "label": "Front Encapsulant",
+            "frame": 21,
+            "chapterId": "front-encapsulant"
+        },
+        {
+            "id": "solar-cells",
+            "label": "Solar Cells",
+            "frame": 32,
+            "chapterId": "photovoltaic-cells"
+        },
+        {
+            "id": "interconnects",
+            "label": "Cell Interconnects",
+            "frame": 41,
+            "chapterId": "cell-interconnects"
+        },
+        {
+            "id": "rear-encapsulant",
+            "label": "Rear Encapsulant",
+            "frame": 47,
+            "chapterId": "rear-encapsulation"
+        },
+        {
+            "id": "backsheet-frame",
+            "label": "Backsheet and Frame",
+            "frame": 52,
+            "chapterId": "backsheet-and-frame"
+        },
+        {
+            "id": "junction-box",
+            "label": "Junction Box",
+            "frame": 56,
+            "chapterId": "junction-box"
+        },
+        {
+            "id": "connectors",
+            "label": "DC Connectors",
+            "frame": 60,
+            "chapterId": "connectors"
+        }
+    ],
+    "loading": {
+        "initialFrameBatch": 12,
+        "batchSize": 10,
+        "preloadRepresentativeFrames": true,
+        "nearestLoadedFrameFallback": true
+    },
+    "interaction": {
+        "scrollToDisassemble": true,
+        "reverseScrollToReassemble": true,
+        "keyboardNavigation": true,
+        "replayEnabled": true,
+        "reducedMotionEnabled": true
+    }
+}
