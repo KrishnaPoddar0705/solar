@@ -55,11 +55,12 @@ export function ValueChain() {
               return (
                 <path
                   key={`${e.from}-${e.to}`}
+                  className={isActive ? 'chain-edge-active' : undefined}
                   d={`M ${a.x + 3} ${a.y} L ${midX} ${a.y} L ${midX} ${b.y} L ${b.x - 3} ${b.y}`}
                   fill="none"
                   stroke={isActive ? '#ffb000' : 'rgba(232,234,240,0.18)'}
                   strokeWidth={isActive ? 0.35 : 0.22}
-                  strokeDasharray={isActive ? 'none' : '1 0.8'}
+                  strokeDasharray={isActive ? undefined : '1 0.8'}
                 />
               )
             })}

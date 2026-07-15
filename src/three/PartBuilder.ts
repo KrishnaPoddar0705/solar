@@ -1,8 +1,10 @@
 import * as THREE from 'three'
 
-// 4-band cel ramp — the family recipe (ORBITAL / AISTACK / deep-tech ring).
+// 4-band cel ramp: deep shadow, body, lit, hot rim. Mids kept DARK — only
+// near-facing surfaces catch the key. (If the model reads khaki/brown, darken
+// the ramp, not the materials.)
 function makeCelRamp(): THREE.DataTexture {
-  const data = new Uint8Array([34, 104, 176, 255])
+  const data = new Uint8Array([10, 38, 88, 255])
   const grad = new THREE.DataTexture(data, 4, 1, THREE.RedFormat)
   grad.minFilter = grad.magFilter = THREE.NearestFilter
   grad.needsUpdate = true
@@ -11,16 +13,27 @@ function makeCelRamp(): THREE.DataTexture {
 
 export const CEL_RAMP = makeCelRamp()
 
-export type Tone = 'body' | 'dark' | 'bright' | 'inner' | 'accent' | 'gold' | 'glassy'
+export type Tone =
+  | 'body'
+  | 'dark'
+  | 'bright'
+  | 'inner'
+  | 'accent'
+  | 'silver'
+  | 'copper'
+  | 'glassy'
+  | 'cell'
 
 const TONE_COLORS: Record<Tone, number> = {
-  body: 0x54554f,
-  dark: 0x3b3c37,
-  bright: 0x7a7b73,
-  inner: 0x202120,
-  accent: 0x8a6a34,
-  gold: 0x9a7c38,
-  glassy: 0x8fa8ac, // cool glass tint — the render's cyan rim language
+  body: 0x333330,
+  dark: 0x242421,
+  bright: 0x42403b,
+  inner: 0x121210,
+  accent: 0x4f3f26, // muted amber-brown — hot elements
+  silver: 0x494b4e, // anodized aluminium
+  copper: 0x4a3524, // tinned-copper conductors
+  glassy: 0x3d4c50, // low-iron glass, cool cyan cast
+  cell: 0x1b202b, // monocrystalline silicon, near-black blue
 }
 
 const EDGE_MAT_TEMPLATE = { color: 0x0c0c0a, transparent: true, opacity: 0.85 }
@@ -30,6 +43,7 @@ export class PartBuilder {
   materials: THREE.MeshToonMaterial[] = []
   edgeMaterials: THREE.LineBasicMaterial[] = []
   partId: string
+  private cache = new Map<string, THREE.MeshToonMaterial>()
 
   constructor(partId: string) {
     this.partId = partId
@@ -37,14 +51,19 @@ export class PartBuilder {
   }
 
   mat(tone: Tone, opacity = 1): THREE.MeshToonMaterial {
-    const m = new THREE.MeshToonMaterial({
-      color: TONE_COLORS[tone],
-      gradientMap: CEL_RAMP,
-      transparent: true,
-      opacity,
-    })
-    m.userData.baseOpacity = opacity
-    this.materials.push(m)
+    const k = `${tone}:${opacity}`
+    let m = this.cache.get(k)
+    if (!m) {
+      m = new THREE.MeshToonMaterial({
+        color: TONE_COLORS[tone],
+        gradientMap: CEL_RAMP,
+        transparent: true,
+        opacity,
+      })
+      m.userData.baseOpacity = opacity
+      this.cache.set(k, m)
+      this.materials.push(m)
+    }
     return m
   }
 
@@ -73,5 +92,33 @@ export class PartBuilder {
       this.group.add(lines)
     }
     return mesh
+  }
+
+  // rows of tiny repeated boxes — the greeble that sells detail density
+  row(
+    geo: THREE.BufferGeometry,
+    tone: Tone,
+    count: number,
+    from: [number, number, number],
+    to: [number, number, number],
+    rot?: [number, number, number],
+  ) {
+    for (let i = 0; i < count; i++) {
+      const f = count === 1 ? 0.5 : i / (count - 1)
+      this.add(
+        geo,
+        tone,
+        [
+          from[0] + (to[0] - from[0]) * f,
+          from[1] + (to[1] - from[1]) * f,
+          from[2] + (to[2] - from[2]) * f,
+        ],
+        rot,
+      )
+    }
+  }
+
+  setHover(on: boolean) {
+    for (const m of this.materials) m.emissive.setHex(on ? 0x33200a : 0x000000)
   }
 }

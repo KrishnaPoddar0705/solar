@@ -120,6 +120,17 @@ body.locked {
   box-shadow: 0 0 8px rgba(255, 176, 0, 0.65);
 }
 
+@keyframes chain-flow {
+  to {
+    stroke-dashoffset: -6.4;
+  }
+}
+
+.chain-edge-active {
+  stroke-dasharray: 2 1.2;
+  animation: chain-flow 1.4s linear infinite;
+}
+
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.25; }
